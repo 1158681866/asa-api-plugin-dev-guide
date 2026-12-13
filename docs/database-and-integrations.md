@@ -8,6 +8,25 @@
 - 只有既有路径明确无法满足需求，或业务要求服务化时，才增加新协议；字段、鉴权、幂等键、状态机、错误码、超时、重试和版本必须形成可验证契约。
 - 连接成功、心跳或 HTTP 200 只证明传输层可达，不代表数据库任务已领取、游戏副作用已执行或远端已显示。
 
+## MySQL 连接配置
+
+新插件优先使用 [Skill 的 MySQL 配置约定](../skills/asa-api-plugin-dev/references/database-and-integrations.md#mysql-配置约定)。使用本机数据库时，在本地 `config.json` 填写 `MysqlUser`、`MysqlPass`、`MysqlDB` 即可，不要求额外设置环境变量。不要将填写后的文件提交到仓库。
+
+```json
+{
+  "Mysql": {
+    "MysqlHost": "127.0.0.1",
+    "MysqlPort": 3306,
+    "MysqlUser": "",
+    "MysqlPass": "",
+    "MysqlDB": "",
+    "MysqlSsl": true
+  }
+}
+```
+
+远程连接保留 `MysqlSsl: true`，使用与服务端证书匹配的主机名和受信任的证书链。旧插件使用 `Database.User`、`Database.Password` 或其他名称时继续按原配置读取；不要直接用新模板覆盖。连接失败只记录错误类别和字段名，不打印凭据。
+
 ## Windows MySQL 构建
 
 - 旧版 MySQL C Connector 在 `WIN32_LEAN_AND_MEAN` 下可能缺少 `SOCKET` / `my_socket`。在 `mysql/mysql.h` 前包含 `winsock2.h`，并链接 `Ws2_32.lib`；不要只依赖 `Windows.h` 间接声明。

@@ -166,7 +166,7 @@ PluginName/
 
 - `PluginInfo.json` 放在插件根目录。
 - `config.json` 是插件运行时读取的严格 JSON，不写 `//` 注释。
-- `config说明.json` 是必需的中文配置说明文件，只保留与公开字段相邻的必要说明；默认增加简短“插件信息”对象，用 `插件加载命令`、`插件卸载命令`、`配置重载命令` 三个明确字段列出 `plugins.load <FullName>`、`plugins.unload <FullName>` 和配置重载。配置重载只读取配置，更换 DLL 要卸载、替换、加载或重启。默认在插件信息和配置项说明前添加简短分隔标题，用户明确说不要时才省略；仍不写联系方式、完整命令列表或长注意事项；安装和上服验证放在源码仓库的 README、项目文档或 wiki。
+- `config说明.json` 除非用户明确指定其他格式，否则必须采用紧凑 JSONC，在同包运行配置的每个字段旁写行内中文注释，只保留一份配置树；默认增加简短“插件信息”对象，用 `插件加载命令`、`插件卸载命令`、`配置重载命令` 三个明确字段列出 `plugins.load <FullName>`、`plugins.unload <FullName>` 和配置重载。禁止热卸载时以停服替换并重启说明代替卸载命令；配置重载不更新 DLL，未实现的命令标明不支持。默认在插件信息和配置项说明前添加简短分隔标题，用户明确说不要时才省略；仍不写联系方式、完整命令列表或长注意事项；安装和上服验证放在源码仓库的 README、项目文档或 wiki。
 - 最终对外 ZIP 默认只包含 DLL、`PluginInfo.json`、`config.json`、`config说明.json`。`.dll.arkapi`、附属运行库、签名或数据文件等只有在插件运行确实需要时才加入。
 - `README.md`、`CHANGELOG.md` 等属于开发者/维护文档，可以留在源码树和本地测试目录，但不进入最终对外 ZIP，也不能算作“运行必需的额外文件”。
 - 打包时优先使用临时 ZIP staging 或显式 ZIP 白名单；也可以先生成 ZIP，再把文档副本放回本地测试目录。不得为了精简 ZIP 删除测试目录或源码里的文档，也不得覆盖测试目录里的本地配置。
@@ -243,7 +243,7 @@ RCON / 控制台重载可以减少重启服务器次数。玩家可见回执要�
 - DLL 时间是新的。
 - `PluginInfo.json` 存在。
 - `config.json` 能解析。
-- `config说明.json` 反映当前公开配置；源码仓库里的 README / 项目文档反映当前真实逻辑。
+- 逐包运行 `python skills/asa-api-plugin-dev/scripts/validate_config.py <ZIP路径>` 或等效校验，核对说明排版与运行配置；源码仓库里的 README / 项目文档反映当前真实逻辑。
 - 最终对外 ZIP 不包含 `README.md`、`CHANGELOG.md` 等仅供开发者阅读的文档；额外文件均有明确运行依赖依据。
 - Debug 日志受配置控制或已清理。
 - 注册的命令、Hook、timer 在卸载/重载时能清理。
